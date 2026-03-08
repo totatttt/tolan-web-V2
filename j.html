@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- دعم الأحرف العربية بشكل صحيح -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- جعل الصفحة متجاوبة مع جميع الأجهزة -->
+
+    <title>جدول الأنشطة</title>
+    <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+    <!-- ربط ملف التنسيقات الرئيسي للموقع -->
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+
+    <!-- حقل البحث في الموقع -->
+    <input type="text" id="globalSearch" placeholder="ابحث عن صفحة أو نشاط...">
+
+    <!-- زر تنفيذ عملية البحث -->
+    <button id="searchBtn">بحث</button>
+
+    <!-- زر القائمة (الهامبرغر) المستخدم في الشاشات الصغيرة -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة الرئيسية للتنقل بين صفحات الموقع -->
+    <nav class="menu" id="menu">
+        <ul>
+
+            <!-- روابط صفحات الموقع -->
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+            <li><a href="j.html"> جداول يومية </a></li>
+            <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- زر العودة إلى الصفحة الرئيسية -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+
+    <!-- محتوى صفحة جدول الأنشطة -->
+    <div class="schedule-page">
+
+        <!-- عنوان الصفحة -->
+        <h1>جدول الأنشطة</h1>
+
+        <!-- جدول الأنشطة الأسبوعية -->
+        <h2>الأسبوع الحالي</h2>
+
+        <table class="schedule-table">
+
+            <tr>
+                <!-- عناوين الأعمدة -->
+                <th>اليوم</th>
+                <th>الأنشطة</th>
+            </tr>
+
+            <tr>
+                <td>السبت</td>
+                <td><span>تمشية الصباح</span>تدريب الطاعة</td>
+            </tr>
+
+            <tr>
+                <td>الأحد</td>
+                <td><span>لعب جماعي</span>تنظيف وصحة</td>
+            </tr>
+
+            <tr>
+                <td>الاثنين</td>
+                <td><span>تمارين عقلية</span>استراحة</td>
+            </tr>
+
+            <tr>
+                <td>الثلاثاء</td>
+                <td><span>لعب مع الكلاب الأخرى</span>تغذية خاصة</td>
+            </tr>
+
+            <tr>
+                <td>الأربعاء</td>
+                <td><span>جلسة تدريب</span>تمشية مسائية</td>
+            </tr>
+
+            <tr>
+                <td>الخميس</td>
+                <td><span>لعب جماعي</span>فحص صحة سريع</td>
+            </tr>
+
+            <tr>
+                <td>الجمعة</td>
+                <td><span>استراحة</span>تغذية</td>
+            </tr>
+
+        </table>
+
+        <!-- جدول الأنشطة الشهرية -->
+        <h2>جدول الشهر</h2>
+
+        <table class="schedule-table">
+
+            <tr>
+                <!-- عناوين الأعمدة -->
+                <th>التاريخ</th>
+                <th>الأنشطة</th>
+            </tr>
+
+            <tr>
+                <td>1 مارس</td>
+                <td>جلسة تصوير + تدريب</td>
+            </tr>
+
+            <tr>
+                <td>2 مارس</td>
+                <td>لعب جماعي + استراحة</td>
+            </tr>
+
+            <tr>
+                <td>3 مارس</td>
+                <td>تمشية طويلة + تدريب الطاعة</td>
+            </tr>
+
+            <tr>
+                <td>4 مارس</td>
+                <td>جلسة تدريب + فحص صحة</td>
+            </tr>
+
+            <tr>
+                <td>5 مارس</td>
+                <td>لعب جماعي + ألعاب عقلية</td>
+            </tr>
+
+            <!-- يمكن إضافة باقي أيام الشهر هنا -->
+
+        </table>
+
+    </div>
+
+    <!-- كود JavaScript لإضافة تفاعل مع الجدول -->
+    <script>
+
+        /* تحديد جميع خلايا الجدول */
+        const cells = document.querySelectorAll('.schedule-table td');
+
+        /* إضافة حدث الضغط على كل خلية */
+        cells.forEach(cell => {
+
+            cell.addEventListener('click', () => {
+
+                /* إظهار تفاصيل النشاط عند الضغط عليه */
+                alert("تفاصيل النشاط: " + cell.innerText);
+
+            });
+
+        });
+
+    </script>
+
+<script>
+
+    /* تخزين القائمة في متغير للتحكم بها */
+    const menu = document.getElementById("menu");
+
+    /* كود خاص بعرض الصور في نافذة (Lightbox) عند الضغط عليها */
+    images.forEach(img => {
+
+        img.addEventListener("click", () => {
+
+            /* إظهار نافذة عرض الصورة */
+            lightbox.style.display = "flex";
+
+            /* عرض الصورة المختارة */
+            lightboxImg.src = img.src;
+
+        });
+
+    });
+
+    /* دالة إغلاق نافذة الصورة */
+    function closeImage() {
+
+        lightbox.style.display = "none";
+
+    }
+
+    /* دالة فتح وإغلاق القائمة الجانبية */
+    function toggleMenu() {
+
+        menu.classList.toggle("active");
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه مستند HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- دعم الأحرف العربية والرموز -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- جعل الصفحة متجاوبة مع جميع الأجهزة مثل الهاتف والكمبيوتر -->
+
+    <title>الحزمة اليوم  - Loving Homes</title>
+    <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- ربط ملف التنسيق الخارجي الخاص بالموقع -->
+
+    <script src="accessibility.js"></script>
+    <!-- ربط ملف الجافاسكربت الخاص بإعدادات الوصول مثل تكبير الخط وقارئ الشاشة -->
+</head>
+
+<body class="package-page">
+<!-- إضافة كلاس للصفحة حتى يتم تطبيق تنسيقات خاصة بها في CSS -->
+
+    <!-- زر الهامبرغر الذي يظهر في أعلى الصفحة لفتح القائمة الجانبية -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة الجانبية الخاصة بالتنقل بين صفحات الموقع -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+            <li><a href="j.html"> جداول يومية </a></li>
+            <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+        </ul>
+    </nav>
+
+    <!-- زر للعودة إلى صفحة الخدمات -->
+    <div class="back-btn-container">
+        <a href="services.html" class="back-btn">← العودة للخدمات</a>
+    </div>
+
+    <!-- زر للعودة إلى الصفحة الرئيسية -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+
+    <!-- عنوان الصفحة ووصف الحزمة -->
+    <section class="page-header">
+        <h1>الحزمة اليومية </h1>
+        <p>الحزمة المثالية للحيوانات الاليفة التي تحتاج رعاية يومية متوازنة</p>
+    </section>
+
+    <!-- قسم يحتوي على تفاصيل الحزمة اليومية -->
+    <section class="package-details">
+        <ul>
+            <li>المشي مرتين مرات يومياً</li>
+            <li>منطقة لعب خارجية</li>
+            <li>مسار الرشاقة</li>
+            <li>حفر حفرة بالرمل</li>
+        </ul>
+    </section>
+
+    <!-- زر للتواصل مع الموقع من أجل الحجز -->
+    <section class="center-btn">
+        <a href="contact.html" class="contact-btn">تواصل معنا للحجز</a>
+    </section>
+
+<script>
+    // تخزين عنصر القائمة في متغير للتحكم بها
+    const menu = document.getElementById("menu");
+
+    // إضافة حدث عند الضغط على الصور لعرضها بشكل مكبر
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    // دالة لإغلاق نافذة عرض الصورة
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    // دالة فتح واغلاق القائمة الجانبية عند الضغط على زر الهامبرغر
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+</script>
+
+</body>
+</html>

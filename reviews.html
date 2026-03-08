@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- دعم الأحرف العربية بشكل صحيح داخل الصفحة -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- جعل الصفحة متجاوبة مع جميع الأجهزة مثل الهاتف والكمبيوتر -->
+
+    <title>اراء العملاء - Loving Homes</title>
+    <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- ربط ملف التنسيق CSS الخاص بالموقع -->
+
+    <script src="accessibility.js"></script>
+    <!-- ربط ملف جافاسكربت الخاص بأدوات إمكانية الوصول مثل قارئ الشاشة -->
+
+</head>
+
+<body class="reviews-page">
+<!-- كلاس خاص بصفحة آراء العملاء لتطبيق تنسيقات CSS خاصة -->
+
+    <!-- زر الهامبرغر لفتح القائمة في الشاشات الصغيرة -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة الرئيسية للتنقل بين صفحات الموقع -->
+    <nav class="menu" id="menu">
+        <ul>
+
+            <!-- روابط التنقل بين صفحات الموقع -->
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+            <li><a href="j.html"> جداول يومية </a></li>
+            <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- زر العودة إلى الصفحة الرئيسية -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+
+    <!-- عنوان صفحة آراء العملاء -->
+    <section class="page-header">
+
+        <!-- العنوان الرئيسي -->
+        <h1>اراء العملاء</h1>
+
+        <!-- وصف الصفحة -->
+        <p>قيم الموقع وأضف رأيك!</p>
+
+    </section>
+
+    <!-- قسم تقييم النجوم التفاعلي -->
+    <section class="interactive-rating">
+
+        <p>تقييم الموقع:</p>
+
+        <!-- نجوم التقييم -->
+        <div class="stars">
+
+            <!-- كل نجمة لها قيمة تقييم -->
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+
+        </div>
+
+        <!-- عرض قيمة التقييم المختار -->
+        <p id="rating-value">لم يتم التقييم بعد</p>
+
+    </section>
+
+    <!-- قسم عرض تعليقات العملاء -->
+    <section class="comments">
+
+        <!-- تعليق عميل -->
+        <div class="comment-box">
+            <p><strong>سارة:</strong> خدمة ممتازة وحيواناتنا الأليفة كانت سعيدة جداً!</p>
+        </div>
+
+        <!-- تعليق عميل آخر -->
+        <div class="comment-box">
+            <p><strong>محمد:</strong> فريق رائع ومتعاون، أنصح بشدة بهذا المكان.</p>
+        </div>
+
+    </section>
+
+    <!-- قسم إضافة تعليق جديد -->
+    <section class="add-comment">
+
+        <h2>أضف تعليقك</h2>
+
+        <!-- نموذج إضافة تعليق -->
+        <form class="comment-form" onsubmit="addComment(event)">
+
+            <!-- إدخال اسم المستخدم -->
+            <input type="text" id="comment-name" placeholder="اسمك" required>
+
+            <!-- إدخال نص التعليق -->
+            <textarea id="comment-text" placeholder="اكتب تعليقك هنا" rows="4" required></textarea>
+
+            <!-- زر إرسال التعليق -->
+            <button type="submit" class="contact-btn">أرسل التعليق</button>
+
+        </form>
+
+    </section>
+
+<script>
+
+        /* ============================ */
+        /* كود النجوم التفاعلية للتقييم */
+        /* ============================ */
+
+        const stars = document.querySelectorAll('.star');
+        const ratingValue = document.getElementById('rating-value');
+
+        /* متغير لحفظ التقييم المختار */
+        let selectedRating = 0;
+
+        /* إضافة حدث الضغط لكل نجمة */
+        stars.forEach(star => {
+
+            star.addEventListener('click', () => {
+
+                /* الحصول على قيمة النجمة */
+                selectedRating = star.getAttribute('data-value');
+
+                /* تحديث شكل النجوم */
+                updateStars(selectedRating);
+
+                /* عرض التقييم للمستخدم */
+                ratingValue.textContent = `تقييمك: ${selectedRating} / 5`;
+
+            });
+
+        });
+
+        /* دالة تغيير لون النجوم حسب التقييم */
+        function updateStars(rating) {
+
+            stars.forEach(star => {
+
+                if(star.getAttribute('data-value') <= rating){
+
+                    /* تلوين النجوم المختارة */
+                    star.style.color = '#ffcc00';
+
+                } else {
+
+                    /* إعادة لون النجوم غير المختارة */
+                    star.style.color = '#ccc';
+
+                }
+
+            });
+
+        }
+
+        /* ============================ */
+        /* كود إضافة تعليق جديد */
+        /* ============================ */
+
+        function addComment(e) {
+
+            /* منع إعادة تحميل الصفحة */
+            e.preventDefault();
+
+            /* الحصول على الاسم والتعليق من الحقول */
+            const name = document.getElementById('comment-name').value;
+            const text = document.getElementById('comment-text').value;
+
+            /* تحديد قسم التعليقات */
+            const commentSection = document.querySelector('.comments');
+
+            /* إنشاء عنصر تعليق جديد */
+            const newComment = document.createElement('div');
+
+            newComment.classList.add('comment-box');
+
+            /* إضافة محتوى التعليق */
+            newComment.innerHTML = `<p><strong>${name}:</strong> ${text}</p>`;
+
+            /* إضافة التعليق إلى الصفحة */
+            commentSection.appendChild(newComment);
+
+            /* إعادة تعيين النموذج بعد الإرسال */
+            e.target.reset();
+
+        }
+
+</script>
+
+<script>
+
+    /* تخزين القائمة في متغير للتحكم بها */
+    const menu = document.getElementById("menu");
+
+    /* كود خاص بفتح الصور في نافذة عرض (Lightbox) */
+    images.forEach(img => {
+
+        img.addEventListener("click", () => {
+
+            /* إظهار نافذة عرض الصورة */
+            lightbox.style.display = "flex";
+
+            /* عرض الصورة المختارة */
+            lightboxImg.src = img.src;
+
+        });
+
+    });
+
+    /* دالة إغلاق نافذة عرض الصورة */
+    function closeImage() {
+
+        lightbox.style.display = "none";
+
+    }
+
+    /* دالة فتح وإغلاق القائمة عند الضغط على زر الهامبرغر */
+    function toggleMenu() {
+
+        menu.classList.toggle("active");
+
+    }
+
+</script>
+
+</body>
+</html>

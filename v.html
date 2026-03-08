@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- دعم الأحرف العربية بشكل صحيح -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- جعل الصفحة متجاوبة مع جميع أحجام الشاشات -->
+
+    <title>الفيديوهات و الصوتيتات - Loving Homes</title>
+    <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- ربط ملف التنسيقات CSS الخاص بالموقع -->
+
+    <script src="accessibility.js"></script>
+    <!-- ربط ملف جافاسكربت الخاص بأدوات إمكانية الوصول مثل قارئ الشاشة -->
+
+</head>
+
+<body class="videos-page">
+<!-- كلاس خاص بصفحة الفيديوهات لتطبيق تنسيقات CSS خاصة -->
+
+    <!-- زر الهامبرغر لفتح القائمة في الشاشات الصغيرة -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة الرئيسية للتنقل بين صفحات الموقع -->
+    <nav class="menu" id="menu">
+        <ul>
+
+            <!-- روابط صفحات الموقع -->
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+            <li><a href="j.html"> جداول يومية </a></li>
+            <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- زر العودة إلى الصفحة الرئيسية -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+
+    <!-- عنوان الصفحة -->
+    <section class="page-header">
+
+        <!-- العنوان الرئيسي -->
+        <h1>الفيديوهات و الصوتيات </h1>
+
+        <!-- وصف القسم -->
+        <p>استمتعوا بمشاهدة  لحظات الحيوانات الأليفة و اصواتهم في Loving Homes</p>
+
+    </section>
+
+    <!-- قسم عرض الفيديو -->
+    <section class="video-gallery">
+
+        <div class="video-container">
+
+            <!-- فيديو يعرض لحظات من الحيوانات الأليفة -->
+            <video controls>
+
+                <!-- مصدر الفيديو -->
+                <source src="v1.mp4" type="video/mp4">
+
+            </video>
+
+        </div>
+
+        <!-- قسم الصوتيات (بودكاست) -->
+        <section class="audio-gallery">
+
+            <!-- البودكاست الأول -->
+            <div class="audio-container">
+
+                <p>بودكاست 1:   موسيقى لاسترخاء الكلاب </p>
+
+                <!-- ملف الصوت -->
+                <audio id="audio1" src="ss.mp3"></audio>
+
+                <!-- زر تشغيل وإيقاف الصوت -->
+                <button class="audio-btn" onclick="toggleAudio('audio1')">تشغيل / إيقاف</button>
+
+            </div>
+
+            <!-- البودكاست الثاني -->
+            <div class="audio-container">
+
+                <p>بودكاست 2:   صوت احد الكلاب اثناء اللعب </p>
+
+                <!-- ملف الصوت -->
+                <audio id="audio2" src="s.mp3"></audio>
+
+                <!-- زر تشغيل وإيقاف الصوت -->
+                <button class="audio-btn" onclick="toggleAudio('audio2')">تشغيل / إيقاف</button>
+
+            </div>
+
+            <!-- البودكاست الثالث -->
+            <div class="audio-container">
+
+                <p>بودكاست 3:  صوت جرو صغير </p>
+
+                <!-- ملف الصوت -->
+                <audio id="audio3" src="s1.mp3"></audio>
+
+                <!-- زر تشغيل وإيقاف الصوت -->
+                <button class="audio-btn" onclick="toggleAudio('audio3')">تشغيل / إيقاف</button>
+
+            </div>
+
+        </section>
+
+<!-- سكربت التحكم بتشغيل وإيقاف الصوت -->
+<script>
+
+/* دالة تشغيل أو إيقاف الصوت عند الضغط على الزر */
+function toggleAudio(audioId) {
+
+    /* الحصول على ملف الصوت باستخدام الـ ID */
+    const audio = document.getElementById(audioId);
+
+    /* إذا كان الصوت متوقف يتم تشغيله */
+    if(audio.paused){
+        audio.play();
+    } else {
+
+        /* إذا كان يعمل يتم إيقافه */
+        audio.pause();
+
+    }
+}
+
+</script>
+
+    </section>
+
+<script>
+
+    /* تخزين القائمة في متغير للتحكم بها */
+    const menu = document.getElementById("menu");
+
+    /* كود خاص بفتح الصور في نافذة عرض (Lightbox) عند الضغط عليها */
+    images.forEach(img => {
+
+        img.addEventListener("click", () => {
+
+            /* إظهار نافذة عرض الصورة */
+            lightbox.style.display = "flex";
+
+            /* عرض الصورة التي تم الضغط عليها */
+            lightboxImg.src = img.src;
+
+        });
+
+    });
+
+    /* دالة إغلاق نافذة عرض الصورة */
+    function closeImage() {
+
+        lightbox.style.display = "none";
+
+    }
+
+    /* دالة فتح وإغلاق القائمة الجانبية */
+    function toggleMenu() {
+
+        menu.classList.toggle("active");
+
+    }
+    
+</script>
+
+</body>
+</html>

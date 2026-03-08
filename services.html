@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- دعم الأحرف العربية بشكل صحيح -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- جعل الصفحة متجاوبة مع جميع أحجام الشاشات -->
+
+    <title>الخدمات - Loving Homes</title>
+    <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- ربط ملف التنسيقات الخارجي CSS -->
+
+    <script src="accessibility.js"></script>
+    <!-- ربط ملف جافاسكربت الخاص بإمكانية الوصول مثل قارئ الشاشة أو تكبير الخط -->
+
+</head>
+
+<body class="services-page">
+<!-- إعطاء الصفحة كلاس خاص لتطبيق تنسيقات CSS خاصة بصفحة الخدمات -->
+
+    <!-- زر الهامبرغر لفتح القائمة في الشاشات الصغيرة -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة الرئيسية للتنقل بين صفحات الموقع -->
+    <nav class="menu" id="menu">
+        <ul>
+
+            <!-- روابط صفحات الموقع -->
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+            <li><a href="j.html"> جداول يومية </a></li>
+            <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- زر العودة إلى الصفحة الرئيسية -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+
+    <!-- عنوان صفحة الخدمات -->
+    <section class="page-header">
+
+        <!-- العنوان الرئيسي -->
+        <h1>خدماتنا</h1>
+
+        <!-- وصف مختصر للخدمات -->
+        <p>نوفر رعاية متكاملة لحيوانك الاليف على مدار 24 ساعة يوميا</p>
+
+    </section>
+
+    <!-- قسم عرض الخدمات -->
+    <section class="services-container">
+
+        <!-- خدمة الحلاقة -->
+        <div class="service-box">
+
+            <h2>الحلاقة والتجميل</h2>
+
+            <p>
+                خدمات حلاقة وتنظيف احترافية للحفاظ على نظافة
+                وجمال حيوانك الاليف باستخدام منتجات امنة.
+            </p>
+
+        </div>
+
+        <!-- خدمة التوصيل -->
+        <div class="service-box">
+
+            <h2>خدمة التوصيل</h2>
+
+            <p>
+                نوفر خدمة توصيل من والى المكان بكل امان وراحة
+                لضمان سهولة وصول حيوانك الاليف.
+            </p>
+
+        </div>
+
+        <!-- خدمة المشي الخارجي -->
+        <div class="service-box">
+
+            <h2>المشي الخارجي الامن</h2>
+
+            <p>
+                نقوم باصطحاب الكلاب للمشي في الخارج
+                تحت اشراف كامل وفي بيئة امنة ومنظمة.
+            </p>
+
+        </div>
+
+        <!-- الخدمة البيطرية -->
+        <div class="service-box">
+
+            <h2>خدمات بيطرية 24 ساعة</h2>
+
+            <p>
+                فريق بيطري متكامل متوفر على مدار 24 ساعة
+                لمتابعة صحة وسلامة حيوانك الاليف.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- قسم أزرار الحزم المختلفة -->
+    <section class="packages-buttons">
+
+        <!-- رابط الحزمة الكلاسيكية -->
+        <a href="classic.html" class="package-btn">الحزمة الكلاسيكية</a>
+
+        <!-- رابط الحزمة اليومية -->
+        <a href="daily.html" class="package-btn">حزمة اليوم</a>
+
+        <!-- رابط الحزمة المميزة -->
+        <a href="premium.html" class="package-btn">الحزمة المميزة</a>
+
+    </section>
+
+    <!-- ملاحظة عن إمكانية تصميم حزم مخصصة -->
+    <section class="custom-note">
+
+        <p>
+            يوجد حزم متخصصة للإقامات الطويلة أو للكلاب أو للحيوانات التي تتطلب متطلبات إضافية.  
+            يرجى التواصل مع الشركة للعمل على تصميم حزمة مخصصة تناسب احتياجاتكم.
+        </p>
+
+        <!-- زر الانتقال إلى صفحة التواصل -->
+        <a href="contact.html" class="contact-btn">تواصل معنا</a>
+
+    </section>
+
+<script>
+
+    /* تخزين القائمة في متغير للتحكم بها عبر جافاسكربت */
+    const menu = document.getElementById("menu");
+
+    /* كود لفتح الصور في نافذة عرض (Lightbox) عند الضغط عليها */
+    images.forEach(img => {
+
+        img.addEventListener("click", () => {
+
+            /* إظهار نافذة عرض الصورة */
+            lightbox.style.display = "flex";
+
+            /* وضع الصورة التي تم الضغط عليها داخل النافذة */
+            lightboxImg.src = img.src;
+
+        });
+
+    });
+
+    /* دالة لإغلاق نافذة عرض الصورة */
+    function closeImage() {
+
+        lightbox.style.display = "none";
+
+    }
+
+    /* دالة فتح وإغلاق القائمة عند الضغط على زر الهامبرغر */
+    function toggleMenu() {
+
+        menu.classList.toggle("active");
+
+    }
+
+</script>
+
+</body>
+</html>

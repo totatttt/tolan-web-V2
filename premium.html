@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <!-- تحديد ترميز الصفحة لدعم اللغة العربية بشكل صحيح -->
+    <meta charset="UTF-8">
+
+    <!-- جعل الصفحة متجاوبة مع جميع احجام الشاشات مثل الهاتف والكمبيوتر -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+    <title>الحزمة اليوم  - Loving Homes</title>
+
+    <!-- ربط ملف التنسيق الخارجي الخاص بالتصميم -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ربط ملف جافاسكربت خاص بميزات تسهيل الوصول -->
+    <script src="accessibility.js"></script>
+</head>
+
+<!-- كلاس خاص لتنسيق صفحة الحزمة -->
+<body class="package-page">
+
+    <!-- زر الهامبرغر الذي يظهر في الشاشات الصغيرة لفتح القائمة -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div> <!-- الخط الاول من زر القائمة -->
+        <div></div> <!-- الخط الثاني -->
+        <div></div> <!-- الخط الثالث -->
+    </div>
+
+    <!-- القائمة الرئيسية للموقع -->
+    <nav class="menu" id="menu">
+        <ul>
+            <!-- رابط الصفحة الرئيسية -->
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+
+            <!-- اسم الموقع -->
+            <li><a href="#">loving homes</a></li>
+
+            <!-- رابط صفحة الخدمات -->
+            <li><a href="services.html">الخدمات</a></li>
+
+            <!-- رابط معرض الصور -->
+            <li><a href="gallery1.html">معرض الصور </a></li>
+
+            <!-- رابط صفحة الفيديو -->
+            <li><a href="v.html">الفيديو </a></li>
+
+            <!-- رابط صفحة من نحن -->
+            <li><a href="gallery.html">من نحن </a></li>
+
+            <!-- رابط آراء العملاء -->
+            <li><a href="reviews.html">اراء العملاء</a></li>
+
+            <!-- رابط الحجز اونلاين -->
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+
+            <!-- رابط صفحة الاتصال -->
+            <li><a href="contact.html">اتصل بنا</a></li>
+
+            <!-- رابط الجداول اليومية -->
+            <li><a href="j.html"> جداول يومية </a></li>
+
+            <!-- رابط النصائح الخاصة باصحاب الحيوانات -->
+            <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+        </ul>
+    </nav>
+
+    <!-- زر للعودة الى صفحة الخدمات -->
+    <div class="back-btn-container">
+        <a href="services.html" class="back-btn">← العودة للخدمات</a>
+    </div>
+
+    <!-- زر للعودة الى الصفحة الرئيسية -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+
+    <!-- عنوان الصفحة ووصف الحزمة -->
+    <section class="page-header">
+        <h1>الحزمة المميزة  </h1>
+        <p>الحزمة المثالية للحيوانات الاليفة التي تحتاج رعاية يومية متوازنة</p>
+    </section>
+
+    <!-- تفاصيل الخدمات الموجودة داخل الحزمة -->
+    <section class="package-details">
+        <ul>
+            <li>المشي اربع مرات يومياً</li> <!-- عدد مرات المشي اليومية -->
+            <li>ممارسة 4 أنشطة يومياً</li> <!-- الانشطة التي يمارسها الحيوان -->
+            <li>مساحة عشب خاصة   </li> <!-- مكان مخصص للعب على العشب -->
+            <li>تحديثات (صور اليومية ) </li> <!-- ارسال صور يومية لصاحب الحيوان -->
+            <li> مكافات (على ما اتفق علية صاحب الحيوان و الشركة ) </li> <!-- مكافآت حسب الاتفاق -->
+        </ul>
+    </section>
+
+    <!-- زر للتواصل من اجل الحجز -->
+    <section class="center-btn">
+        <a href="contact.html" class="contact-btn">تواصل معنا للحجز</a>
+    </section>
+
+<script>
+    // الحصول على عنصر القائمة من الصفحة
+    const menu = document.getElementById("menu");
+
+    // اضافة حدث النقر على كل صورة لفتحها في نافذة عرض
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex"; // اظهار نافذة عرض الصورة
+            lightboxImg.src = img.src; // عرض الصورة التي تم الضغط عليها
+        });
+    });
+
+    // دالة اغلاق نافذة عرض الصورة
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    // دالة فتح واغلاق القائمة عند الضغط على زر الهامبرغر
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+</script>
+
+</body>
+</html>

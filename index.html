@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar" dir="rtl">
+<!-- تحديد لغة الصفحة العربية واتجاه الكتابة من اليمين إلى اليسار -->
+
+<head>
+
+<meta charset="UTF-8">
+<!-- دعم جميع الأحرف العربية بشكل صحيح -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- يجعل الموقع متجاوب مع الهواتف والشاشات المختلفة -->
+
+<title>Loving Homes</title>
+<!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+<link rel="stylesheet" href="style.css">
+<!-- ربط ملف التنسيقات CSS الخارجي -->
+</head>
+
+<body>
+
+<!-- زر فتح أدوات الوصول (Accessibility) مثل تكبير الخط وقراءة النص -->
+<div class="accessibility-btn" onclick="toggleAccessibility()">⚙️</div>
+
+<!-- لوحة أدوات الوصول التي تظهر عند الضغط على الزر -->
+<div class="accessibility-panel" id="accessibilityPanel" style="display:none;">
+
+<!-- زر تكبير حجم الخط -->
+<button onclick="increaseFont()">تكبير الخط</button>
+
+<!-- زر تصغير حجم الخط -->
+<button onclick="decreaseFont()">تصغير الخط</button>
+
+<!-- تكبير الصفحة بنسبة 150% -->
+<button onclick="document.body.style.zoom='150%'">تكبير 150%</button>
+
+<!-- إرجاع حجم الصفحة الطبيعي -->
+<button onclick="document.body.style.zoom='100%'">إرجاع الحجم</button>
+
+<!-- تشغيل قارئ النصوص -->
+<button onclick="readContent()">اقرأ النص</button>
+
+<!-- إيقاف قارئ النصوص -->
+<button onclick="stopReading()">إيقاف القراءة</button>
+
+</div>
+
+<!-- قسم البحث في الموقع -->
+<div class="search-container">
+
+  <!-- حقل إدخال البحث -->
+  <input type="text" id="globalSearch" placeholder="ابحث عن صفحة أو نشاط...">
+
+  <!-- شعار الموقع بجانب البحث -->
+  <img src="logo.png" alt="Logo" class="search-logo">
+
+  <!-- زر تنفيذ البحث -->
+  <button id="searchBtn">بحث</button>
+
+</div>
+
+<!-- زر القائمة (الهامبرغر) المستخدم في الشاشات الصغيرة -->
+<div class="hamburger" onclick="toggleMenu()">
+<div></div>
+<div></div>
+<div></div>
+</div>
+
+<!-- القائمة الرئيسية للموقع -->
+<nav class="menu" id="menu">
+<ul>
+
+<!-- روابط التنقل بين صفحات الموقع -->
+<li><a href="index.html">الصفحة الرئيسية</a></li>
+<li><a href="#">loving homes</a></li>
+<li><a href="services.html">الخدمات</a></li>
+<li><a href="gallery1.html">معرض الصور</a></li>
+<li><a href="v.html">الفيديو</a></li>
+<li><a href="gallery.html">من نحن</a></li>
+<li><a href="reviews.html">آراء العملاء</a></li>
+<li><a href="online-booking.html">الحجز اونلاين</a></li>
+<li><a href="contact.html">اتصل بنا</a></li>
+<li><a href="j.html">جداول يومية</a></li>
+<li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+
+</ul>
+</nav>
+
+<!-- القسم الرئيسي في الصفحة -->
+<section class="hero">
+
+<!-- عنوان ترحيبي بالموقع -->
+<h1>Welcome to Loving Homes</h1>
+
+<main>
+
+<!-- وصف مختصر عن الموقع والخدمة -->
+<p class="description">
+في Loving Homes نحن نؤمن أن الحيوانات الأليفة جزء من العائلة ❤️
+نوفر بيئة آمنة مليئة بالحب والرعاية والاهتمام لضمان راحة وسعادة حيوانك الأليف.
+</p>
+
+</main>
+
+<!-- زر الانتقال إلى صفحة التواصل -->
+<a href="contact.html" class="contact-btn">تواصل معنا</a>
+
+</section>
+
+<!-- الفوتر (أسفل الموقع) -->
+<footer>
+
+  <div class="footer-content">
+
+    <!-- موقع الشركة مع الشعار -->
+    <p class="footer-item">
+      <img src="logo.png" alt="Loving Homes Logo" class="footer-logo">
+      📍 هونج كونج - الصين
+    </p>
+
+    <!-- رقم الهاتف -->
+    <p class="footer-item">
+      📞 0790000000
+    </p>
+
+    <!-- البريد الإلكتروني -->
+    <p class="footer-item">
+      ✉️ info@lovinghomes.com
+    </p>
+
+    <!-- حقوق النشر -->
+    <p class="footer-item">
+      © 2026 Loving Homes - جميع الحقوق محفوظة
+    </p>
+
+  </div>
+
+</footer>
+
+<script>
+
+/* متغير لتحديد حجم الخط الافتراضي */
+let fontSize = 100;
+
+/* دالة تكبير حجم الخط */
+function increaseFont() {
+fontSize += 10;
+document.body.style.fontSize = fontSize + "%";
+}
+
+/* دالة تصغير حجم الخط */
+function decreaseFont() {
+fontSize -= 10;
+
+/* منع تصغير الخط أكثر من حد معين */
+if (fontSize < 60) fontSize = 60;
+
+document.body.style.fontSize = fontSize + "%";
+}
+
+/* دالة إظهار أو إخفاء لوحة أدوات الوصول */
+function toggleAccessibility() {
+
+let panel = document.getElementById("accessibilityPanel");
+
+if (panel.style.display === "none") {
+panel.style.display = "block";
+} else {
+panel.style.display = "none";
+}
+
+}
+
+/* دالة فتح وإغلاق القائمة (الهامبرغر) */
+function toggleMenu() {
+document.getElementById("menu").classList.toggle("active");
+}
+
+/* ========================= */
+/* قارئ الشاشة */
+/* ========================= */
+
+/* متغير لتخزين النص المقروء */
+let speech;
+
+/* دالة قراءة محتوى الصفحة */
+function readContent(){
+
+/* إيقاف أي قراءة سابقة */
+window.speechSynthesis.cancel();
+
+/* الحصول على النص الكامل داخل الصفحة */
+let text = document.body.innerText;
+
+/* إنشاء كائن القراءة */
+speech = new SpeechSynthesisUtterance(text);
+
+/* تحديد اللغة العربية */
+speech.lang = "ar-SA";
+
+/* سرعة القراءة */
+speech.rate = 1;
+
+/* نغمة الصوت */
+speech.pitch = 1;
+
+/* جلب الأصوات المتوفرة في المتصفح */
+let voices = speechSynthesis.getVoices();
+
+/* البحث عن صوت عربي */
+for(let i=0;i<voices.length;i++){
+
+if(voices[i].lang.includes("ar")){
+speech.voice = voices[i];
+break;
+}
+
+}
+
+/* بدء قراءة النص */
+window.speechSynthesis.speak(speech);
+
+}
+
+/* دالة إيقاف القراءة */
+function stopReading(){
+window.speechSynthesis.cancel();
+}
+
+</script>
+
+</body>
+</html>

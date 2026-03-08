@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نصائح أصحاب الكلاب والحيوانات الأليفة</title>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+    <input type="text" id="globalSearch" placeholder="ابحث عن صفحة أو نشاط...">
+    <button id="searchBtn">بحث</button>
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+             <li><a href="j.html"> جداول يومية </a></li>
+             <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+        </ul>
+    </nav>
+     <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+<div class="tips-page">
+    <h1>نصائح لأصحاب الكلاب والحيوانات الأليفة</h1>
+
+    <div class="tip-box">
+        <h2>تغذية متوازنة</h2>
+        <p>احرص على تقديم وجبات متوازنة وصحية لحيوانك الأليف، ولا تنسى توفير مياه نظيفة باستمرار.</p>
+    </div>
+
+    <div class="tip-box">
+        <h2>التدريب والتمارين</h2>
+        <p>خصص وقتًا يوميًا للتمارين واللعب، سواء كان تمشية للكلاب أو ألعاب تحفيزية للقطط لتجنب الملل والسمنة.</p>
+    </div>
+
+    <div class="tip-box">
+        <h2>العناية بالصحة</h2>
+        <p>قم بفحص حيوانك الأليف بشكل دوري عند الطبيب البيطري، واطمئن على التطعيمات والوقاية من الطفيليات.</p>
+    </div>
+
+    <div class="tip-box">
+        <h2>التفاعل الاجتماعي</h2>
+        <p>ساعد حيوانك على التفاعل مع الكائنات الأخرى والناس بطريقة آمنة لتجنب الخوف أو العدوانية.</p>
+    </div>
+
+    <div class="tip-box">
+        <h2>الراحة والبيئة المناسبة</h2>
+        <p>وفر لحيوانك مكانًا هادئًا ومريحًا للنوم والاسترخاء، واحرص على نظافة المكان بشكل مستمر.</p>
+    </div>
+</div>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+    const menu = document.getElementById("menu");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+</script>
+</body>
+</html>

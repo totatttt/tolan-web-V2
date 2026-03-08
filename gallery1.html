@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- دعم عرض الأحرف العربية بشكل صحيح -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- جعل الصفحة متجاوبة مع مختلف الأجهزة -->
+
+    <title>معرض الصور - Loving Homes</title>
+    <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- ربط ملف التنسيقات الرئيسي للموقع -->
+
+    <script src="accessibility.js"></script>
+    <!-- ربط ملف جافاسكربت الخاص بإمكانية الوصول -->
+
+</head>
+
+<body class="gallery-page">
+<!-- كلاس خاص بصفحة معرض الصور لتطبيق تنسيقات CSS مخصصة -->
+
+    <!-- زر الهامبرغر المستخدم لفتح القائمة في الشاشات الصغيرة -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة الرئيسية للتنقل بين صفحات الموقع -->
+    <nav class="menu" id="menu">
+        <ul>
+
+            <!-- روابط صفحات الموقع -->
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+            <li><a href="j.html"> جداول يومية </a></li>
+            <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- زر العودة إلى الصفحة الرئيسية -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+
+    <!-- عنوان صفحة معرض الصور -->
+    <section class="page-header">
+
+        <!-- العنوان الرئيسي -->
+        <h1>معرض الصور</h1>
+
+        <!-- وصف القسم -->
+        <p>بعض اللحظات الجميلة من رعاية كلابنا</p>
+
+    </section>
+
+    <!-- قسم عرض الصور -->
+    <section class="gallery">
+
+        <!-- صور الكلاب داخل المعرض -->
+        <img src="e1.jpg" alt="dog">
+        <img src="e2.jpg" alt="dog">
+        <img src="p1.jpg" alt="dog">
+        <img src="p2.jpg" alt="dog">
+        <img src="s1.jpg" alt="dog">
+        <img src="s2.jpg" alt="dog">
+
+    </section>
+
+    <!-- نافذة منبثقة لتكبير الصورة عند الضغط عليها -->
+    <div id="lightbox" class="lightbox">
+
+        <!-- زر إغلاق الصورة -->
+        <span class="close" onclick="closeImage()"></span>
+
+        <!-- الصورة المكبرة -->
+        <img class="lightbox-content" id="lightbox-img">
+
+    </div>
+
+    <script>
+
+        /* تحديد جميع الصور داخل المعرض */
+        const images = document.querySelectorAll(".gallery img");
+
+        /* تحديد نافذة عرض الصورة */
+        const lightbox = document.getElementById("lightbox");
+
+        /* تحديد عنصر الصورة داخل نافذة العرض */
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        /* إضافة حدث الضغط على كل صورة */
+        images.forEach(img => {
+
+            img.addEventListener("click", () => {
+
+                /* إظهار نافذة تكبير الصورة */
+                lightbox.style.display = "flex";
+
+                /* عرض الصورة التي تم الضغط عليها */
+                lightboxImg.src = img.src;
+
+            });
+
+        });
+
+        /* دالة إغلاق نافذة الصورة */
+        function closeImage() {
+
+            lightbox.style.display = "none";
+
+        }
+        
+    </script>
+
+<script>
+
+    /* تخزين القائمة في متغير للتحكم بها */
+    const menu = document.getElementById("menu");
+
+    /* إعادة نفس كود عرض الصور عند الضغط عليها */
+    images.forEach(img => {
+
+        img.addEventListener("click", () => {
+
+            /* إظهار نافذة عرض الصورة */
+            lightbox.style.display = "flex";
+
+            /* وضع الصورة المختارة داخل النافذة */
+            lightboxImg.src = img.src;
+
+        });
+
+    });
+
+    /* دالة إغلاق نافذة الصورة */
+    function closeImage() {
+
+        lightbox.style.display = "none";
+
+    }
+
+    /* دالة فتح وإغلاق القائمة الجانبية */
+    function toggleMenu() {
+
+        menu.classList.toggle("active");
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!-- تعريف نوع المستند بأنه HTML5 -->
+
+<html lang="ar">
+<!-- تحديد لغة الصفحة العربية -->
+
+<head>
+
+    <meta charset="UTF-8">
+    <!-- دعم عرض الأحرف العربية بشكل صحيح -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- جعل الصفحة متجاوبة مع جميع الشاشات مثل الهاتف والكمبيوتر -->
+
+    <title>الحجز أونلاين - Loving Homes</title>
+    <!-- عنوان الصفحة الذي يظهر في تبويب المتصفح -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- ربط ملف التنسيقات CSS الخاص بالموقع -->
+
+    <script src="accessibility.js"></script>
+    <!-- ربط ملف جافاسكربت الخاص بإمكانية الوصول مثل قارئ الشاشة -->
+
+</head>
+
+<body class="booking-page">
+<!-- كلاس خاص بصفحة الحجز لتطبيق تنسيقات CSS مخصصة -->
+
+    <!-- زر الهامبرغر لفتح القائمة في الشاشات الصغيرة -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة الرئيسية للتنقل بين صفحات الموقع -->
+    <nav class="menu" id="menu">
+        <ul>
+
+            <!-- روابط صفحات الموقع -->
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+            <li><a href="j.html"> جداول يومية </a></li>
+            <li><a href="n.html">نصائح أصحاب الحيوانات الأليفة</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- زر العودة إلى الصفحة الرئيسية -->
+    <div class="back-btn-container">
+        <a href="index.html" class="back-btn">← العودة للصفحة الرئيسية </a>
+    </div>
+
+    <!-- عنوان صفحة الحجز -->
+    <section class="page-header">
+
+        <!-- العنوان الرئيسي -->
+        <h1>الحجز أونلاين</h1>
+
+        <!-- وصف الصفحة -->
+        <p>جاوب على الأسئلة التالية لإتمام الحجز</p>
+
+    </section>
+
+    <!-- قسم نموذج الحجز -->
+    <section class="booking-form-section">
+
+        <!-- نموذج إدخال بيانات الحجز -->
+        <form class="booking-form">
+
+            <!-- اسم صاحب الحيوان -->
+            <label for="owner-name">اسم المالك</label>
+            <input type="text" id="owner-name" name="owner-name" placeholder="ادخل اسمك" required>
+
+            <!-- رقم الهاتف -->
+            <label for="phone">رقم الهاتف</label>
+            <input type="tel" id="phone" name="phone" placeholder="ادخل رقم الهاتف" required>
+
+            <!-- نوع الكلب -->
+            <label for="dog-type">نوع الكلب</label>
+            <input type="text" id="dog-type" name="dog-type" placeholder="مثل: جولدن رتريفر" required>
+
+            <!-- عمر الكلب -->
+            <label for="dog-age">العمر</label>
+            <input type="number" id="dog-age" name="dog-age" placeholder="ادخل عمر الكلب بالسنوات" required>
+
+            <!-- اختيار الحزمة -->
+            <label for="package">اختيار الحزمة</label>
+
+            <select id="package" name="package" required>
+
+                <!-- خيار افتراضي -->
+                <option value="">-- اختر الحزمة --</option>
+
+                <!-- أنواع الحزم -->
+                <option value="classic">الحزمة الكلاسيكية</option>
+                <option value="day">حزمة اليوم</option>
+                <option value="premium">الحزمة المميزة</option>
+
+            </select>
+
+            <!-- تاريخ دخول الحيوان -->
+            <label for="checkin">تاريخ الدخول</label>
+            <input type="date" id="checkin" name="checkin" required>
+
+            <!-- تاريخ خروج الحيوان -->
+            <label for="checkout">تاريخ الخروج</label>
+            <input type="date" id="checkout" name="checkout" required>
+
+            <!-- ملاحظات إضافية -->
+            <label for="notes">ملاحظات</label>
+            <textarea id="notes" name="notes" placeholder="أي ملاحظات إضافية" rows="4"></textarea>
+
+            <!-- زر تأكيد الحجز -->
+            <button type="submit" class="contact-btn">تأكيد الحجز</button>
+
+        </form>
+
+    </section>
+
+<script>
+
+    /* تخزين القائمة في متغير للتحكم بها */
+    const menu = document.getElementById("menu");
+
+    /* كود خاص بفتح الصور في نافذة عرض (Lightbox) */
+    images.forEach(img => {
+
+        img.addEventListener("click", () => {
+
+            /* إظهار نافذة عرض الصورة */
+            lightbox.style.display = "flex";
+
+            /* عرض الصورة التي تم الضغط عليها */
+            lightboxImg.src = img.src;
+
+        });
+
+    });
+
+    /* دالة إغلاق نافذة عرض الصورة */
+    function closeImage() {
+
+        lightbox.style.display = "none";
+
+    }
+
+    /* دالة فتح وإغلاق القائمة الجانبية */
+    function toggleMenu() {
+
+        menu.classList.toggle("active");
+
+    }
+
+</script>
+
+</body>
+</html>
